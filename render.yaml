@@ -1,0 +1,10 @@
+services:
+  - type: web # or "worker" for a paid, always-on Gateway bot
+    name: mtc-hub-bot
+    runtime: node
+    plan: free # or "starter" for a paid worker
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false # This means you set the value manually in the dashboard for security
